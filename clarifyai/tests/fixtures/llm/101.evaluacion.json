@@ -1,0 +1,6 @@
+{
+  "clasificacion": "AMBIGUEDAD",
+  "preguntas": [
+    { "texto": "¿Cuántos segundos como máximo debe tardar la búsqueda para considerarse \"rápida\"?", "severidad": "MAYOR" }
+  ]
+}
