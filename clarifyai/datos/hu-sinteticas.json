@@ -1,0 +1,163 @@
+{
+  "$comentario": "Datos SINTÉTICOS de ClarifyAI (dominio ficticio de una tienda en línea). Alimentan el mock de Azure DevOps y sirven de oráculo para las pruebas. Ningún dato es real. El texto de las HU no usa los nombres de los proyectos salvo la HU 101, que lo menciona a propósito para probar el enmascarado.",
+  "version": "1.0",
+  "proyectos": [
+    {
+      "id": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "nombre": "2026-T3-P12-TiendaDemo",
+      "codigoEsperado": "2026-T3-P12"
+    },
+    {
+      "id": "a3e5b7c9-2d4f-4a6b-8c0d-1e3f5a7b9c02",
+      "nombre": "SSI-2026-048-MantenimientoTiendaDemo",
+      "codigoEsperado": "2026-SSI-048"
+    },
+    {
+      "id": "c4d6e8f0-3a5b-4c7d-9e1f-2a4b6c8d0e03",
+      "nombre": "Proyecto Libre",
+      "codigoEsperado": "SIN-CODIGO-C4D6E8F0"
+    }
+  ],
+  "workItems": [
+    {
+      "id": 1001,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "Release",
+      "titulo": "REL-1 · Lista de deseos, búsqueda y cupones",
+      "estado": "Active",
+      "fechaCambio": "2026-11-20T15:00:00Z",
+      "relaciones": [
+        { "rel": "System.LinkTypes.Hierarchy-Forward", "id": 101 },
+        { "rel": "System.LinkTypes.Hierarchy-Forward", "id": 102 },
+        { "rel": "System.LinkTypes.Hierarchy-Forward", "id": 103 },
+        { "rel": "System.LinkTypes.Hierarchy-Forward", "id": 107 },
+        { "rel": "System.LinkTypes.Related", "id": 108 }
+      ]
+    },
+    {
+      "id": 1002,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "Release",
+      "titulo": "REL-2 · Envíos y registro de clientes",
+      "estado": "New",
+      "fechaCambio": "2026-11-22T10:30:00Z",
+      "relaciones": [
+        { "rel": "System.LinkTypes.Hierarchy-Forward", "id": 104 },
+        { "rel": "System.LinkTypes.Hierarchy-Forward", "id": 105 }
+      ]
+    },
+    {
+      "id": 1003,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "Release",
+      "titulo": "REL-3 · Ajustes menores de catálogo",
+      "estado": "Ready for QA",
+      "fechaCambio": "2026-11-18T09:00:00Z",
+      "relaciones": []
+    },
+    {
+      "id": 101,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "User Story",
+      "titulo": "Guardar productos en una lista de deseos",
+      "estado": "New",
+      "fechaCambio": "2026-11-19T12:00:00Z",
+      "descripcion": "<div>Como cliente de TiendaDemo quiero guardar productos en una lista de deseos para comprarlos más adelante.</div><div>La lista se ve desde el perfil del cliente en 2026-T3-P12-TiendaDemo.</div>",
+      "criterios": null,
+      "relaciones": [{ "rel": "System.LinkTypes.Hierarchy-Reverse", "id": 1001 }],
+      "resultadoEsperado": {
+        "clasificacion": "CRITERIOS_AUSENTES",
+        "severidadMaxima": "BLOQUEANTE",
+        "nota": "No tiene criterios de aceptación. Además menciona el nombre del proyecto (debe enmascararse)."
+      }
+    },
+    {
+      "id": 102,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "User Story",
+      "titulo": "Buscar productos por nombre",
+      "estado": "Active",
+      "fechaCambio": "2026-11-19T13:00:00Z",
+      "descripcion": "<div>Como cliente quiero buscar productos por su nombre para encontrar rápidamente lo que necesito.</div>",
+      "criterios": "<div>La búsqueda debe ser rápida.</div><div>Los resultados deben ser relevantes.</div><div>Debe funcionar bien en celulares.</div>",
+      "relaciones": [{ "rel": "System.LinkTypes.Hierarchy-Reverse", "id": 1001 }],
+      "resultadoEsperado": {
+        "clasificacion": "AMBIGUEDAD",
+        "severidadMaxima": "MAYOR",
+        "nota": "'rápida', 'relevantes' y 'funcionar bien' no son medibles."
+      }
+    },
+    {
+      "id": 103,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "User Story",
+      "titulo": "Aplicar un cupón de descuento en el carrito",
+      "estado": "Active",
+      "fechaCambio": "2026-11-19T14:00:00Z",
+      "descripcion": "<p>Como cliente quiero aplicar un cupón de descuento en el carrito para pagar menos.</p><p>Cada cupón tiene un código de 8 caracteres alfanuméricos, un porcentaje de descuento entre 5&nbsp;% y 30&nbsp;% y una fecha de vencimiento. Solo se puede aplicar un cupón por compra.</p>",
+      "criterios": "<ul><li><b>Dado</b> un carrito con S/&nbsp;200 y el cupón vigente <i>AHORRO10</i> de 10&nbsp;%, <b>cuando</b> el cliente lo aplica, <b>entonces</b> el total pasa a S/&nbsp;180 y se muestra &quot;Cupón aplicado&quot;.</li><li><b>Dado</b> un cupón vencido, <b>cuando</b> el cliente lo aplica, <b>entonces</b> el total no cambia y se muestra &quot;El cupón venció&quot;.</li><li><b>Dado</b> un carrito con un cupón ya aplicado, <b>cuando</b> el cliente intenta aplicar otro, <b>entonces</b> se rechaza con &quot;Solo se permite un cupón por compra&quot;.</li><li><b>Dado</b> un código con menos o más de 8 caracteres, <b>cuando</b> el cliente lo ingresa, <b>entonces</b> se muestra &quot;Código inválido&quot; sin consultar el cupón.</li></ul>",
+      "relaciones": [{ "rel": "System.LinkTypes.Hierarchy-Reverse", "id": 1001 }],
+      "resultadoEsperado": {
+        "clasificacion": "BIEN_DEFINIDA",
+        "severidadMaxima": null,
+        "nota": "Criterios medibles en HTML (lista, negritas, &nbsp; y &quot;) para probar la conversión HTML→texto (RPR-04)."
+      }
+    },
+    {
+      "id": 104,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "User Story",
+      "titulo": "Envío gratis por monto de compra",
+      "estado": "New",
+      "fechaCambio": "2026-11-21T09:00:00Z",
+      "descripcion": "<div>Como cliente quiero recibir envío gratis cuando mi compra supere S/ 100 para ahorrar en el costo de despacho.</div>",
+      "criterios": "<div>Dado un carrito con un subtotal de S/ 150 o más, cuando el cliente pasa al pago, entonces el costo de envío es S/ 0.</div><div>Dado un carrito con un subtotal menor a S/ 150, cuando el cliente pasa al pago, entonces se cobra la tarifa normal de envío.</div>",
+      "relaciones": [{ "rel": "System.LinkTypes.Hierarchy-Reverse", "id": 1002 }],
+      "resultadoEsperado": {
+        "clasificacion": "CONTRADICCION",
+        "severidadMaxima": "BLOQUEANTE",
+        "nota": "La descripción dice 'más de S/ 100' y los criterios 'S/ 150 o más'."
+      }
+    },
+    {
+      "id": 105,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "User Story",
+      "titulo": "Registro de clientes con correo electrónico",
+      "estado": "New",
+      "fechaCambio": "2026-11-21T11:00:00Z",
+      "descripcion": "<div>Como visitante quiero registrarme con mi correo y una contraseña para comprar como cliente.</div><div>El registro incluye:</div><ul><li>validación del formato del correo,</li><li>contraseña de al menos 8 caracteres,</li><li>confirmación de la cuenta mediante un enlace enviado al correo,</li><li>bloqueo del registro durante 15 minutos después de 3 intentos fallidos.</li></ul>",
+      "criterios": "<div>Dado un correo con formato válido y una contraseña de 8 o más caracteres, cuando el visitante envía el formulario, entonces se crea la cuenta.</div><div>Dado un correo con formato inválido, cuando el visitante envía el formulario, entonces se muestra &quot;Correo inválido&quot;.</div>",
+      "relaciones": [{ "rel": "System.LinkTypes.Hierarchy-Reverse", "id": 1002 }],
+      "resultadoEsperado": {
+        "clasificacion": "COBERTURA_PARCIAL",
+        "severidadMaxima": "MAYOR",
+        "nota": "Los criterios no cubren la confirmación por correo ni el bloqueo tras 3 intentos."
+      }
+    },
+    {
+      "id": 107,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "Bug",
+      "titulo": "BUG-IGNORAR · El ícono del carrito se desalinea",
+      "estado": "Active",
+      "fechaCambio": "2026-11-19T16:00:00Z",
+      "descripcion": "<div>En pantallas angostas el ícono del carrito se superpone al menú.</div>",
+      "criterios": null,
+      "relaciones": [{ "rel": "System.LinkTypes.Hierarchy-Reverse", "id": 1001 }],
+      "debeIgnorarse": "Es hijo de REL-1, pero no es una User Story."
+    },
+    {
+      "id": 108,
+      "proyectoId": "6f1c2a90-1b3d-4c5e-9a10-5d2e8b7c4f01",
+      "tipo": "User Story",
+      "titulo": "HU-RELACIONADA-IGNORAR · Comparar productos",
+      "estado": "New",
+      "fechaCambio": "2026-11-19T17:00:00Z",
+      "descripcion": "<div>Como cliente quiero comparar dos productos lado a lado.</div>",
+      "criterios": "<div>Dado dos productos seleccionados, cuando el cliente pulsa Comparar, entonces ve sus características en dos columnas.</div>",
+      "relaciones": [{ "rel": "System.LinkTypes.Related", "id": 1001 }],
+      "debeIgnorarse": "Es una User Story, pero está vinculada a REL-1 como Related, no como hija."
+    }
+  ]
+}

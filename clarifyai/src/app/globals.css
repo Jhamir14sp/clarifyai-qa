@@ -27,9 +27,142 @@ body {
 .contenedor {
   max-width: 960px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 0 1rem;
 }
 
 .nota {
   color: var(--suave);
+}
+
+/* ── Fase 1 ─────────────────────────────────────────────────────────── */
+:root {
+  --borde: #d9d9d9;
+  --enlace: #0b5cad;
+  --aviso-fondo: #fff4d6;
+  --aviso-borde: #c98a00;
+  --error-fondo: #fde8e8;
+  --error-borde: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --borde: #3a3a3a;
+    --enlace: #79b8ff;
+    --aviso-fondo: #3a2e0a;
+    --aviso-borde: #e0a800;
+    --error-fondo: #3d1616;
+    --error-borde: #f07070;
+  }
+}
+
+a {
+  color: var(--enlace);
+}
+
+.cabecera {
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera-interior {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: var(--texto);
+}
+
+.lema {
+  color: var(--suave);
+}
+
+main.contenedor {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.migas {
+  color: var(--suave);
+  margin-bottom: 0.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: top;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--suave);
+  white-space: nowrap;
+}
+
+.aviso {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--borde);
+}
+
+.aviso-advertencia {
+  background: var(--aviso-fondo);
+  border-left-color: var(--aviso-borde);
+}
+
+.aviso-error {
+  background: var(--error-fondo);
+  border-left-color: var(--error-borde);
+}
+
+.aviso-discreto {
+  padding: 0.25rem 0;
+  border: 0;
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+
+.texto-hu {
+  white-space: pre-wrap;
+}
+
+details summary {
+  cursor: pointer;
+}
+
+details h3 {
+  font-size: 0.95rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+@media (max-width: 640px) {
+  table {
+    display: block;
+    overflow-x: auto;
+  }
 }

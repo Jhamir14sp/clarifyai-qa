@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { PatBanner } from "@/components/pat-banner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +12,22 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>
+        <header className="cabecera">
+          <div className="contenedor cabecera-interior">
+            <Link href="/proyectos" className="marca">
+              ClarifyAI
+            </Link>
+            <span className="lema">¿Este release está listo para pasar a QA?</span>
+          </div>
+        </header>
+        <div className="contenedor">
+          <Suspense fallback={null}>
+            <PatBanner />
+          </Suspense>
+        </div>
+        <main className="contenedor">{children}</main>
+      </body>
     </html>
   );
 }

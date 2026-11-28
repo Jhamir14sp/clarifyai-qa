@@ -25,6 +25,7 @@ const EnvSchema = z
     ),
     ADO_PAT_WARN_DAYS: z.coerce.number().int().min(0).default(15),
     ADO_API_VERSION: z.string().min(1).default("7.1"),
+    ADO_TIMEOUT_MS: z.coerce.number().int().positive().default(10_000),
     ADO_ACCEPTANCE_FIELD: z
       .string()
       .min(1)
@@ -74,7 +75,11 @@ export function getEnv(): AppEnv {
   return parseEnv(process.env);
 }
 
-/** Convierte una ruta de configuración en absoluta (relativa al directorio de trabajo actual). */
+/**
+ * Convierte una ruta de configuración en absoluta (relativa al directorio de trabajo actual).
+ * `turbopackIgnore`: son rutas de ejecución (DATA_DIR, LLM_MOCK_DIR). Sin esta marca, Next copia
+ * TODO el proyecto (incluido un posible .env) dentro del build standalone.
+ */
 export function resolveConfigPath(p: string): string {
-  return path.isAbsolute(p) ? p : path.resolve(process.cwd(), p);
+  return path.isAbsolute(p) ? p : path.resolve(/*turbopackIgnore: true*/ process.cwd(), p);
 }
