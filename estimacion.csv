@@ -1,0 +1,18 @@
+﻿ID;Paquete;Actividad;O;M;P;E;Sigma;Varianza;Recortada;O_rec;M_rec;P_rec;E_rec;Sigma_rec;Varianza_rec
+1.1;Gestión y estrategia QA;Estrategia QA basada en riesgos;2;3;5;3.17;0.50;0.25;No;2;3;5;3.17;0.50;0.25
+1.2;Gestión y estrategia QA;Seguimiento por hito y ajuste del plan;2;4;6;4.00;0.67;0.44;No;2;4;6;4.00;0.67;0.44
+2.1;Entorno y datos de prueba;Organización Azure DevOps + HU sintéticas;2;3;6;3.33;0.67;0.44;No;2;3;6;3.33;0.67;0.44
+2.2;Entorno y datos de prueba;Repo Playwright + TS + GitHub Actions;3;5;10;5.50;1.17;1.36;No;3;5;10;5.50;1.17;1.36
+2.3;Entorno y datos de prueba;Mocks de Azure DevOps y del LLM;3;5;9;5.33;1.00;1.00;No;3;5;9;5.33;1.00;1.00
+3.1;Web e integración con Azure DevOps;Conexión PAT + listado de proyectos/HU;4;7;14;7.67;1.67;2.78;No;4;7;14;7.67;1.67;2.78
+3.2;Web e integración con Azure DevOps;Panel de seguimiento por proyecto;3;6;12;6.50;1.50;2.25;Sí;2;3;5;3.17;0.50;0.25
+4.1;Agente de evaluación de HU;Agente de evaluación (5 situaciones + preguntas);5;9;16;9.50;1.83;3.36;No;5;9;16;9.50;1.83;3.36
+4.2;Agente de evaluación de HU;Registro de preguntas y respuesta del PO;2;4;8;4.33;1.00;1.00;Sí;1;2;4;2.17;0.50;0.25
+5.1;Agente de propuesta de alcance de prueba;Agente de propuesta (G/W/T + casos base);4;7;14;7.67;1.67;2.78;No;4;7;14;7.67;1.67;2.78
+6.1;Diseño y ejecución de pruebas;Diseño de casos de los 5 flujos críticos;3;5;8;5.17;0.83;0.69;No;3;5;8;5.17;0.83;0.69
+6.2;Diseño y ejecución de pruebas;Automatización E2E/API con Playwright;6;10;18;10.67;2.00;4.00;Sí;4;7;12;7.33;1.33;1.78
+6.3;Diseño y ejecución de pruebas;Evaluación del LLM contra el oráculo;3;6;12;6.50;1.50;2.25;No;3;6;12;6.50;1.50;2.25
+6.4;Diseño y ejecución de pruebas;Ejecución, defectos y re-test;3;6;12;6.50;1.50;2.25;No;3;6;12;6.50;1.50;2.25
+7.1;Cierre;Informe final con métricas;3;5;8;5.17;0.83;0.69;No;3;5;8;5.17;0.83;0.69
+7.2;Cierre;Presentación y ensayo de la demo;2;4;6;4.00;0.67;0.44;No;2;4;6;4.00;0.67;0.44
+TOTAL;;Varianza = suma de varianzas, Sigma = raíz de la suma;50;89;164;95.00;5.10;26.00;;46;81;147;86.17;4.59;21.03
